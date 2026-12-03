@@ -43,9 +43,21 @@ var naturalCompare = function(a, b) {
 		codeB = getCode(b, posB++)
 
 		if (codeA < 76 && codeB < 76 && codeA > 66 && codeB > 66) {
+			var startA = posA - 1
+			, startB = posB - 1
+
 			codeA = getCode(a, posA, posA)
 			codeB = getCode(b, posB, posA = i)
 			posB = i
+
+			// Compare digits when distinct integers round to the same Number.
+			if (codeA === codeB && codeA > 9007199254740991) {
+				var digitsA = a.slice(startA, posA).replace(/^0+/, "")
+				, digitsB = b.slice(startB, posB).replace(/^0+/, "")
+
+				if (digitsA.length !== digitsB.length) return digitsA.length < digitsB.length ? -1 : 1
+				if (digitsA !== digitsB) return digitsA < digitsB ? -1 : 1
+			}
 		}
 
 		if (codeA != codeB) return (codeA < codeB) ? -1 : 1
