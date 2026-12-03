@@ -53,6 +53,14 @@ describe("naturalCompare", function() {
 		.end()
 	})
 
+	.should("compare integers beyond the safe integer range", function(assert) {
+		assert
+		.equal( naturalCompare("file9007199254740992", "file9007199254740993"), -1 )
+		.equal( naturalCompare("file9007199254740993", "file9007199254740992"), 1 )
+		.equal( naturalCompare("file99999999999999999999", "file100000000000000000000"), -1 )
+		.end()
+	})
+
 	.should("work with 0 in string", function(assert) {
 		assert
 		.equal( naturalCompare("a 0 a", "a 0 b"), -1 )
